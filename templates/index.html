@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Classification</title>
+</head>
+<body>
+    <h1>Upload Image for Classification</h1>
+    <form method="post" action="/predict" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+    <h2>Predicted Class: {{ prediction }}</h2>
+  
+    {% endif %}
+
+    <div class="col-md-6 form-group" style="text-align: center;">
+        <label><b>Enter gram</b></label>
+        <input type="text" class="form-control" name="gram" id="gram" placeholder="Enter gram">
+    </div>
+    <div class="col-md-12 form-group" style="text-align: center;">
+        <br>
+        <button class="btn btn-primary form-control" onclick="send_data()">Predict calories</button>
+    </div>
+    {{ calory }}
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Classification</title>
+</head>
+<body>
+    <h1>Upload Image for Classification</h1>
+    <form method="post" action="/predict" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <input type="text" name="gram" placeholder="Enter gram" required>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+    <h2>Predicted Class: {{ prediction }}</h2>
+    {% endif %}
+    
+
+    <h2>Calories: {{ calory }}</h2>
+
+    <script>
+        function send_data() {
+            var gramValue = document.getElementById("gram").value;
+            // You can perform additional validations for gramValue if needed
+            // Send the gram value to the server for processing
+            // You may use fetch or AJAX to send the gram value to the server endpoint '/predict'
+        }
+    </script>
+</body>
+</html>
+
